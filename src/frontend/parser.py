@@ -61,8 +61,8 @@ def p_block(p):
 
 def p_type_spec(p):
     '''type_spec : TYPE_INT
-                 | TYPE_FLOAT
-                 | TYPE_BOOL'''
+                | TYPE_FLOAT
+                | TYPE_BOOL'''
     p[0] = p[1]
 
 def p_stmt_decl_init(p):
