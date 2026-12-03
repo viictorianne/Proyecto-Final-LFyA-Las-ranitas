@@ -21,7 +21,7 @@ reserved = {
 tokens = [
     'ID',
     'FLOAT_LIT',
-    'INT_LIT'
+    'INT_LIT',
     # Operadores Lógicos
     'OR', 'AND', 'NOT',
     # Operadores Relacionales
