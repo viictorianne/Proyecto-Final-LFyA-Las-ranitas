@@ -7,3 +7,7 @@ __pycache__/
 parsetab.py
 output/ast_images/*.png
 output/tac/*.tac
+
+# Ignorar archivos y carpetas generados por el entorno de desarrollo
+.vscode/
+.gitkeep/
