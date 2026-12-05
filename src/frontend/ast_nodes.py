@@ -61,7 +61,7 @@ class ReadNode(ASTNode):
         self.var_name = var_name
 
 class PrintNode(ASTNode):
-    '''Nodo que representa una operación de impresión de salida'''
+    '''Nodo que representa una operación de impresión de salida.'''
     def __init__(self, expr, lineno=0):
         super().__init__(lineno)
         self.expr = expr
