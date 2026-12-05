@@ -1,0 +1,13 @@
+# Ignorar archivos y carpetas generados por Python
+__pycache__/
+*.pyc
+*.venv
+
+# Ignorar archivos y carpetas generados al ejecutar el proyecto
+parsetab.py
+output/ast_images/*.png
+output/tac/*.tac
+
+# Ignorar archivos y carpetas generados por el entorno de desarrollo
+.vscode/
+.gitkeep/
