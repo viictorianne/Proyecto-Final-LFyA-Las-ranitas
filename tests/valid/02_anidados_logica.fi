@@ -1,0 +1,16 @@
+int x;
+float y = 2.5;
+bool flag = false;
+
+read(x);
+x = x + 3 * 4;
+
+while (x > 0 && !flag) {
+    if (x % 2 == 0) {
+        print(x);
+    } else {
+        int temp = -x;
+        print(temp);
+    }
+    x = x - 1;
+}
