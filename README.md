@@ -64,5 +64,61 @@ Finalmente, tenemos
 ---
 ## 2. Generador de Código TAC
 
+### 2.1 Generador de Instrucciones TAC (`src/backend/tac_generator.py`)
+Para traducir el Árbol de Sintaxis Abstracta (AST) a Código de Tres Direcciones lineal, implementamos la clase `TACGenerator` mediante el patrón de diseño **Visitor**. En cada compilación (`generate(root_node)`), se reinician los contadores internos de variables temporales (`t0, t1...`) y etiquetas de salto (`L0, L1...`) para evitar colisiones entre ejecuciones y tolerar árboles nulos o parciales sin lanzar excepciones.
+
+El recorrido diferencia dos categorías de nodos:
+* **Nodos de expresión** (`BinOpNode`, `UnaryOpNode`, `ValueNode`, `VarNode`): evalúan subárboles recursivamente respetando la jerarquía de operadores y **retornan la dirección** (literal, identificador o temporal) donde queda almacenado el resultado.
+* **Nodos de sentencia** (`ProgramNode`, `DeclNode`, `AssignNode`, `IfNode`, `WhileNode`, `ReadNode`, `PrintNode`): agregan instrucciones lineales a `self.instructions` y controlan el flujo de ejecución mediante saltos condicionales e incondicionales.
+
+| Método / Componente | Responsabilidad en la traducción |
+| --- | --- |
+| `new_temp()` / `new_label()` | Generan identificadores únicos secuenciales (`t0, t1...` y `L0, L1...`) sin colisiones en bloques anidados. |
+| `visit_DeclNode` / `visit_AssignNode` | Emiten asignaciones simples (`x = y`) cuando existe inicialización o asignación de expresiones. |
+| `visit_BinOpNode` / `visit_UnaryOpNode` | Traducen operaciones elementales (`t0 = a + b`, `t1 = -x`, `t2 = !flag`) de máximo tres direcciones. |
+| `visit_IfNode` | Genera evaluación condicional (`ifFalse cond goto L_else`), bloque `then`, salto `goto L_end` y etiqueta `L_else:`. |
+| `visit_WhileNode` | Crea etiqueta de inicio `L_start:`, evalúa condición con `ifFalse cond goto L_end`, recorre el cuerpo y cierra con `goto L_start`. |
+| `visit_ReadNode` / `visit_PrintNode` | Traducen las operaciones de entrada y salida estándar (`read id` y `print expr`). |
+
+### 2.2 Exportador de Archivos `.tac` (`src/backend/tac_exporter.py`)
+Para persistir el código intermedio generado hacia disco, implementamos la clase `TACExporter` y la función auxiliar `export_tac`:
+
+| Función / Método | Acción |
+| --- | --- |
+| `TACExporter.export(...)` | Crea el directorio destino `output/tac/` si no existe, normaliza la extensión `.tac` y escribe el archivo en codificación UTF-8. |
+| `export_tac(...)` | Punto de entrada simplificado consumido por la interfaz gráfica en `src/ui/app_flet.py` al presionar *Exportar .tac*. |
+
 ---
 ## 3. Visualizador AST e Interfaz Flet
+
+
+---
+
+## 4. Estructura del Proyecto y Ejecución
+
+### 4.1 Organización de directorios
+```text
+Proyecto-Final-LFyA-Las-ranitas/
+├── docs/
+│   ├── BITACORA_EQUIPO.md      # Registro de contratos, hitos y pruebas cruzadas
+│   └── evidencias/             # Capturas de Flet, ASTs e historial de Git
+├── output/tac/                 # Archivos .tac exportados por el compilador
+├── src/
+│   ├── frontend/               # ast_nodes.py, lexer.py, parser.py, parser.out
+│   ├── backend/                # tac_generator.py, tac_exporter.py
+│   └── ui/                     # ast_visualizer.py, app_flet.py
+└── tests/
+    ├── valid/                  # Programas .fi válidos (01_factorial.fi, 02_anidados_logica.fi)
+    └── invalid/                # Casos .fi con errores léxicos y sintácticos
+```
+
+### 4.2 Requisitos e inicio rápido
+1. Instalar los binarios del sistema de **Graphviz** y agregarlos al `PATH`.
+2. Instalar las dependencias de Python compatibles con el entorno de escritorio:
+   ```bash
+   pip install ply flet==0.28.3 fastapi==0.115.12 graphviz
+   ```
+3. Ejecutar la aplicación desde la raíz del repositorio:
+   ```bash
+   python src/ui/app_flet.py
+   ```
