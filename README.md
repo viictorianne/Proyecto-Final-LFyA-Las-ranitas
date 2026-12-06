@@ -111,6 +111,7 @@ La aplicación estructura su diseño en un panel izquierdo con un editor de cód
 | **Pestaña 2 - Árbol de Sintaxis Abstracta (PNG)** | Despliega de forma visual la imagen PNG del AST generada por Graphviz mediante el componente `ft.Image`, montada dentro de contenedores con desplazamiento vertical y horizontal (`ft.ScrollMode.ALWAYS`) para inspeccionar árboles profundos o complejos. |
 | **Pestaña 3 - Código TAC / Consola de Errores** | Muestra en un área de texto monoespaciada el Código de Tres Direcciones resultante de una compilación exitosa o el listado completo de errores léxicos y sintácticos con sus respectivas coordenadas. |
 | **Acción de Exportación** | Conecta el botón *Exportar .tac* con el módulo de exportación para persistir los resultados intermedios en la ruta `output/tac/`. |
+| **Validación y Limpieza** | Controla estados vacíos antes de renderizar o exportar y mantiene limpio el directorio de salida `output/ast_images/`. |
 
 ---
 
@@ -121,8 +122,10 @@ La aplicación estructura su diseño en un panel izquierdo con un editor de cód
 Proyecto-Final-LFyA-Las-ranitas/
 ├── docs/
 │   ├── BITACORA_EQUIPO.md      # Registro de contratos, hitos y pruebas cruzadas
-│   └── evidencias/             # Capturas de Flet, ASTs e historial de Git
-├── output/tac/                 # Archivos .tac exportados por el compilador
+│   └── evidencias/             # Capturas de Flet (valid/factorial, valid/anidados, invalid)
+├── output/
+│   ├── ast_images/             # Renderizados PNG del AST generados por Graphviz
+│   └── tac/                    # Archivos .tac exportados por el compilador
 ├── src/
 │   ├── frontend/               # ast_nodes.py, lexer.py, parser.py, parser.out
 │   ├── backend/                # tac_generator.py, tac_exporter.py
