@@ -91,6 +91,26 @@ Para persistir el código intermedio generado hacia disco, implementamos la clas
 ---
 ## 3. Visualizador AST e Interfaz Flet
 
+### 3.1 Renderizado Gráfico del AST (`src/ui/ast_visualizer.py`)
+Para renderizar el Árbol de Sintaxis Abstracta (AST) de forma visual, implementamos la clase `ASTVisualizer` utilizando la biblioteca **Graphviz**. La clase genera grafos dirigidos formateados como imágenes PNG, aplicando estilos limpios con nodos redondeados y colores institucionales.
+
+| Método / Componente | Responsabilidad en la visualización |
+| --- | --- |
+| `ASTVisualizer.__init__` | Configura el grafo dirigido (`Digraph(format='png')`) y establece los atributos visuales de los nodos (forma de caja, estilo redondeado, colores y paleta). |
+| `render(root_node, filename)` | Punto de entrada que procesa el nodo raíz, invoca el recorrido recursivo y renderiza el archivo final de imagen en disco (limpiando archivos temporales). |
+| `_add_node(node)` | Recorre de manera recursiva los atributos de cada nodo (excluyendo líneas) y construye las conexiones (`edge`) y etiquetas descriptivas (`op`, `var_name`, `value`) para inspeccionar la estructura jerárquica. |
+
+### 3.2 Interfaz de Escritorio e Integración (`src/ui/app_flet.py`)
+Para orquestar la experiencia de usuario y unificar el pipeline completo del compilador, desarrollamos una interfaz gráfica interactiva de escritorio utilizando **Flet**. 
+
+La aplicación estructura su diseño en un panel izquierdo con un editor de código fuente multilínea (`ft.TextField`) y botones de acción (*Cargar .fi*, *Compilar*, *Exportar .tac*), junto con un panel derecho basado en pestañas (`ft.Tabs`) divididas de la siguiente manera:
+
+| Pestaña de la Interfaz | Componentes y Funcionalidad |
+| --- | --- |
+| **Pestaña 1 - Flujo Léxico (Tokens)** | Presenta una tabla interactiva (`ft.DataTable`) que desglosa detalladamente el Tipo de Token, el Lexema, la Línea y la Columna calculados por el analizador léxico. |
+| **Pestaña 2 - Árbol de Sintaxis Abstracta (PNG)** | Despliega de forma visual la imagen PNG del AST generada por Graphviz mediante el componente `ft.Image`, montada dentro de contenedores con desplazamiento vertical y horizontal (`ft.ScrollMode.ALWAYS`) para inspeccionar árboles profundos o complejos. |
+| **Pestaña 3 - Código TAC / Consola de Errores** | Muestra en un área de texto monoespaciada el Código de Tres Direcciones resultante de una compilación exitosa o el listado completo de errores léxicos y sintácticos con sus respectivas coordenadas. |
+| **Acción de Exportación** | Conecta el botón *Exportar .tac* con el módulo de exportación para persistir los resultados intermedios en la ruta `output/tac/`. |
 
 ---
 
