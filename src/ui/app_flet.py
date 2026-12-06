@@ -37,7 +37,7 @@ def main(page: ft.Page):
     page.padding = 20
     page.window.width = 1200
     page.window.height = 750
-    state = {"tac": ""}
+    state = {"tac": "", "name": "programa"}
 
     editor = ft.TextField(
         multiline=True, expand=True, value=EXAMPLE,
@@ -88,7 +88,11 @@ def main(page: ft.Page):
                     state["tac"] = TACGenerator().generate(ast)
                     output.value = state["tac"]
                     export_btn.disabled = not state["tac"]
-                status.value = "Compilación correcta"
+                    saved = save_tac()
+                    if saved:
+                        status.value = f"TAC guardado en {saved}"
+                if not status.value.startswith("TAC guardado"):
+                    status.value = "Compilación correcta"
                 tabs.selected_index = 1
         except Exception as ex:
             output.value = f"{type(ex).__name__}: {ex}"
@@ -102,27 +106,34 @@ def main(page: ft.Page):
             return
         try:
             editor.value = Path(e.files[0].path).read_text(encoding="utf-8-sig")
+            state["name"] = Path(e.files[0].name).stem
             status.value = f"Archivo cargado: {e.files[0].name}"
         except (OSError, UnicodeError) as ex:
             status.value = f"No se pudo abrir: {ex}"
         page.update()
 
-    def on_save(e: ft.FilePickerResultEvent):
-        if not e.path:
-            return
-        path = Path(e.path)
-        if path.suffix.lower() != ".tac":
-            path = path.with_name(path.name + ".tac")
+    def save_tac():
+        """Guarda el TAC en output/tac/<nombre>.tac y devuelve la ruta."""
+        if not state["tac"]:
+            return None
+        out_dir = ROOT / "output" / "tac"
         try:
-            path.write_text(state["tac"], encoding="utf-8")
-            status.value = f"Exportado: {path}"
+            out_dir.mkdir(parents=True, exist_ok=True)
+            path = out_dir / f"{state['name']}.tac"
+            path.write_text(state["tac"] + "\n", encoding="utf-8")
+            return path
         except OSError as ex:
-            status.value = f"No se pudo exportar: {ex}"
+            status.value = f"No se pudo guardar el TAC: {ex}"
+            return None
+
+    def export_tac(e):
+        saved = save_tac()
+        if saved:
+            status.value = f"TAC exportado en {saved}"
         page.update()
 
     open_dialog = ft.FilePicker(on_result=on_open)
-    save_dialog = ft.FilePicker(on_result=on_save)
-    page.overlay.extend([open_dialog, save_dialog])
+    page.overlay.append(open_dialog)
 
     load_btn = ft.ElevatedButton(
         "Cargar .fi",
@@ -130,9 +141,7 @@ def main(page: ft.Page):
             file_type=ft.FilePickerFileType.CUSTOM, allowed_extensions=["fi"]))
     compile_btn = ft.ElevatedButton("Compilar", on_click=compile_code)
     export_btn = ft.ElevatedButton(
-        "Exportar .tac", disabled=True,
-        on_click=lambda e: save_dialog.save_file(
-            file_name="programa.tac", allowed_extensions=["tac"]))
+        "Exportar .tac", disabled=True, on_click=export_tac)
 
     tabs = ft.Tabs(expand=True, tabs=[
         ft.Tab(text="Tokens", content=ft.Column(
