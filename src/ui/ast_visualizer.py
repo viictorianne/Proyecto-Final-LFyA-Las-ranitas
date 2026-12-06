@@ -47,10 +47,14 @@ def build_graph(root):
     return dot
 
 
-def render_ast_image(root):
-    """Genera el PNG del AST y devuelve su ruta."""
+def render_ast_image(root, name=None):
+    """Genera el PNG del AST y devuelve su ruta.
+
+    Con `name` guarda output/ast_images/ast_<name>.png (se sobrescribe al
+    recompilar el mismo programa). Sin `name` usa un nombre único.
+    """
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    filename = OUTPUT_DIR / f"ast_{time.time_ns()}"
+    filename = OUTPUT_DIR / f"ast_{name or time.time_ns()}"
     return build_graph(root).render(filename=str(filename), cleanup=True)
 
 

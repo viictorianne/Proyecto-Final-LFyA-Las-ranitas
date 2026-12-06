@@ -78,7 +78,7 @@ def main(page: ft.Page):
                 status.value = "Compilación con errores"
                 tabs.selected_index = 2
             else:
-                image = render_ast_image(ast)
+                image = render_ast_image(ast, state["name"])
                 ast_box.controls.append(
                     ft.Row([ft.Image(src_base64=base64.b64encode(
                         Path(image).read_bytes()).decode())], scroll=ft.ScrollMode.ALWAYS))
