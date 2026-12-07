@@ -1,0 +1,358 @@
+*   commit 460ee15d34385eb670b365439b67dd9675cdb4af
+|\  Merge: 6e83152 c3de8e0
+| | Author: Reyes Alc├íntara Angel Gabriel <117548304+Chinos1205@users.noreply.github.com>
+| | Date:   Sun Dec 6 16:25:46 2026 -0600
+| | 
+| |     Merge pull request #12 from viictorianne/feat/flet-visualizer
+| |     
+| |     docs: actualizar estructura de directorios y validacion en README
+| | 
+| * commit c3de8e0112ea93a0337075b86a37947a5b03c791
+|/  Author: noecsito <noec7352@gmail.com>
+|   Date:   Sun Dec 6 14:17:28 2026 -0600
+|   
+|       docs: actualizar estructura de directorios y validacion en README
+|   
+|    README.md | 7 +++++--
+|    1 file changed, 5 insertions(+), 2 deletions(-)
+|   
+*   commit 6e831527a048d7ea8e9c5aec1f59794627d67217
+|\  Merge: 0b813b6 cb274ed
+| | Author: Reyes Alc├íntara Angel Gabriel <117548304+Chinos1205@users.noreply.github.com>
+| | Date:   Sun Dec 6 12:49:53 2026 -0600
+| | 
+| |     Merge pull request #11 from viictorianne/docs/evidencia-pareja3
+| |     
+| |     feat(ui): guardar diagramas y TAC autom├íticamente en output/ + evidencias de la Pareja 3
+| | 
+| * commit cb274ed64bd6893551e3478e738d55a4ba60b6a6
+| | Author: YamiliRuiz <yamiliruiz@comunidad.unam.mx>
+| | Date:   Sun Dec 6 18:41:00 2026 +0000
+| | 
+| |     feat(ui): nombrar diagramas y TAC seg├║n el programa
+| | 
+| |  src/ui/app_flet.py       |  4 ++--
+| |  src/ui/ast_visualizer.py | 12 ++++++++----
+| |  2 files changed, 10 insertions(+), 6 deletions(-)
+| | 
+| * commit 1036d3a35af2c15d87134029f6729067d4af80db
+| | Author: YamiliRuiz <yamiliruiz@comunidad.unam.mx>
+| | Date:   Sun Dec 6 18:24:41 2026 +0000
+| | 
+| |     feat(ui): guardar TAC autom├íticamente; output queda solo para archivos generados
+| | 
+| |  output/ast_images/ast_01_factorial.png       | Bin 103230 -> 0 bytes
+| |  output/ast_images/ast_02_anidados_logica.png | Bin 218709 -> 0 bytes
+| |  output/ast_images/ast_prueba1.png            | Bin 96364 -> 0 bytes
+| |  3 files changed, 0 insertions(+), 0 deletions(-)
+| | 
+| * commit 7989307e0a53c0db5ea661278010680e80a31c80
+| | Author: YamiliRuiz <yamiliruiz@comunidad.unam.mx>
+| | Date:   Sun Dec 6 18:22:43 2026 +0000
+| | 
+| |     feat(ui): guardar TAC autom├íticamente en output/tac
+| | 
+| |  src/ui/app_flet.py | 41 +++++++++++++++++++++++++----------------
+| |  1 file changed, 25 insertions(+), 16 deletions(-)
+| |   
+* |   commit 0b813b6a0ac9c1310859ce49f7a566faf3ae1d1b
+|\ \  Merge: 802830d b02d9d8
+| | | Author: Reyes Alc├íntara Angel Gabriel <117548304+Chinos1205@users.noreply.github.com>
+| | | Date:   Sun Dec 6 11:58:58 2026 -0600
+| | | 
+| | |     Merge pull request #10 from viictorianne/feat/flet-visualizer
+| | |     
+| | |     docs: integracion final y completada del README del proyecto
+| | | 
+| * | commit b02d9d8a13e7c765e0384c0a5b1fb6bda54001bd
+|/ /  Author: noecsito <noec7352@gmail.com>
+| |   Date:   Sun Dec 6 11:20:43 2026 -0600
+| |   
+| |       docs: integracion final y completada del README del proyecto
+| |   
+| |    README.md | 20 ++++++++++++++++++++
+| |    1 file changed, 20 insertions(+)
+| |   
+* |   commit 802830d9fcf1b1f8750646dd099ff084536c3753
+|\ \  Merge: a0800dd 0d2918b
+| | | Author: Reyes Alc├íntara Angel Gabriel <117548304+Chinos1205@users.noreply.github.com>
+| | | Date:   Sat Dec 5 23:22:09 2026 -0600
+| | | 
+| | |     Merge pull request #9 from viictorianne/feat/tac-generator
+| | |     
+| | |     docs(bitacora): completa contratos, hitos y pruebas cruzadas
+| | | 
+| * | commit 0d2918bf623ef9de3e37d32c0dbcc0521f7875f3
+| | | Author: Angel Gabriel Reyes Alc├íntara <chisneitor1205@gmail.com>
+| | | Date:   Sat Dec 5 21:30:34 2026 -0600
+| | | 
+| | |     docs(readme): documenta generador TAC, visualizador Flet y guia de ejecucion
+| | | 
+| | |  README.md | 56 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+| | |  1 file changed, 56 insertions(+)
+| | | 
+| * | commit 145bbf93a72de874e9b039a2b06d8a863f0ec836
+|/ /  Author: Angel Gabriel Reyes Alc├íntara <chisneitor1205@gmail.com>
+| |   Date:   Sat Dec 5 21:26:02 2026 -0600
+| |   
+| |       docs(bitacora): completa contratos, hitos y pruebas cruzadas
+| |   
+| |    docs/BITACORA_EQUIPO.md | 91 ++++++++++++++++++++++++++++++++++++++-----
+| |    1 file changed, 82 insertions(+), 9 deletions(-)
+| | 
+* | commit a0800dd04bfa1c2d0d7e582e1d6e4d384dfb45a6
+|\| Merge: 4e33d60 504deb6
+| | Author: viictorianne <pattyvperez1@gmail.com>
+| | Date:   Sat Dec 5 13:14:45 2026 -0600
+| | 
+| |     Merge pull request #8 from viictorianne/docs/evidencia-pareja3
+| |     
+| |     Evidencias y bit├ícora de la pareja 3
+| | 
+| * commit 504deb6128390a35b22fce96030b78fb3e423508
+| | Author: YamiliRuiz <yamiliruiz@comunidad.unam.mx>
+| | Date:   Sat Dec 5 05:23:20 2026 +0000
+| | 
+| |     docs: diagramas AST de las pruebas v├ílidas
+| | 
+| |  output/ast_images/ast_01_factorial.png       | Bin 0 -> 103230 bytes
+| |  output/ast_images/ast_02_anidados_logica.png | Bin 0 -> 218709 bytes
+| |  2 files changed, 0 insertions(+), 0 deletions(-)
+| | 
+| * commit 47ea68e23e0cf7ffa256d1956d9a3b2997985733
+|/  Author: YamiliRuiz <yamiliruiz@comunidad.unam.mx>
+|   Date:   Sat Dec 5 05:15:42 2026 +0000
+|   
+|       docs: evidencias y bit├ícora de la pareja 3
+|   
+|    docs/BITACORA_EQUIPO.md                            |   9 +++++++++
+|    docs/evidencias/invalid/error_lexico.png           | Bin 0 -> 117438 bytes
+|    docs/evidencias/invalid/error_sintaxis.png         | Bin 0 -> 113473 bytes
+|    docs/evidencias/valid/anidados/1anidados_ast.png   | Bin 0 -> 320524 bytes
+|    docs/evidencias/valid/anidados/2anidados_ast.png   | Bin 0 -> 348569 bytes
+|    docs/evidencias/valid/anidados/3anidados_ast.png   | Bin 0 -> 316923 bytes
+|    docs/evidencias/valid/anidados/anidados_tac.png    | Bin 0 -> 146274 bytes
+|    docs/evidencias/valid/anidados/anidados_tokens.png | Bin 0 -> 147144 bytes
+|    docs/evidencias/valid/factorial/factorial_ast.png  | Bin 0 -> 327642 bytes
+|    docs/evidencias/valid/factorial/factorial_tac.png  | Bin 0 -> 121942 bytes
+|    .../valid/factorial/factorial_tokens.png           | Bin 0 -> 129977 bytes
+|    11 files changed, 9 insertions(+)
+|   
+*   commit 4e33d607f3f99a0f3007de951c6ad94bc83b129b
+|\  Merge: bc8de4d 9b77762
+| | Author: lair <lrs5cz@gmail.com>
+| | Date:   Fri Dec 4 19:26:53 2026 -0600
+| | 
+| |     Merge pull request #7 from viictorianne/feat/lexer-parser
+| |     
+| |     Restauraci├│n de rama y actualizaci├│n de README
+| |   
+| *   commit 9b7776269b64ef0ac325f89d3c4ad7acfa8fd2fc
+| |\  Merge: 30ab348 060e732
+| | | Author: lrs5cz <lrs5cz@gmail.com>
+| | | Date:   Fri Dec 4 19:25:06 2026 -0600
+| | | 
+| | |     Merge branch 'feat/lexer-parser' of https://github.com/viictorianne/Proyecto-Final-LFyA-Las-ranitas into feat/lexer-parser
+| | |   
+| | *   commit 060e7321e13b79f3009f85da4f17e10e8ae6eae2
+| | |\  Merge: 69ffae2 bc8de4d
+| |_|/  Author: lair <lrs5cz@gmail.com>
+|/| |   Date:   Fri Dec 4 19:11:08 2026 -0600
+| | |   
+| | |       Merge branch 'main' into feat/lexer-parser
+| | | 
+| * | commit 30ab3484701804222710e12b046b67b66fd675b6
+|/| | Merge: bc8de4d 69ffae2
+| |/  Author: lrs5cz <lrs5cz@gmail.com>
+| |   Date:   Fri Dec 4 19:21:50 2026 -0600
+| |   
+| |       Resolve merge conflict in .gitignore
+| | 
+| * commit 69ffae2fe25199f4dc638a02fa3fb7e39d2283f9
+| | Author: lrs5cz <lrs5cz@gmail.com>
+| | Date:   Fri Dec 4 19:08:04 2026 -0600
+| | 
+| |     Estructura de README junto con documentaci├│n de AST y Lexer
+| | 
+| |  README.md                 | 70 +++++++++++++++++++++++++++++++++++++++++--
+| |  src/frontend/ast_nodes.py |  2 +-
+| |  2 files changed, 69 insertions(+), 3 deletions(-)
+| | 
+| * commit a1576f8fe63bb507be7c0c961f787e22f1e77a21
+| | Author: lrs5cz <lrs5cz@gmail.com>
+| | Date:   Fri Dec 4 18:17:28 2026 -0600
+| | 
+| |     Restauraci├│n de rama
+| | 
+| |  .gitignore | 13 +++++++++++++
+| |  1 file changed, 13 insertions(+)
+| |   
+* |   commit bc8de4d33ebc4438ca2240ba22ac55247737ed12
+|\ \  Merge: f362244 0568261
+| | | Author: noecsito <noec7352@gmail.com>
+| | | Date:   Fri Dec 4 19:10:20 2026 -0600
+| | | 
+| | |     Merge pull request #6 from viictorianne/feat/flet-visualizer
+| | |     
+| | |     feat(ui): interfaz Flet y visualizador del AST
+| | | 
+| * | commit 05682610a651462dd93cdcdc2724151a242d2c54
+| | | Author: YamiliRuiz <yamiliruiz@comunidad.unam.mx>
+| | | Date:   Sat Dec 5 00:39:12 2026 +0000
+| | | 
+| | |     docs: diagrama AST de prueba
+| | | 
+| | |  output/ast_images/ast_prueba1.png | Bin 0 -> 96364 bytes
+| | |  1 file changed, 0 insertions(+), 0 deletions(-)
+| | | 
+| * | commit 9d7193ebbb25927de798abed9932f52fa7ba9e24
+| | | Author: YamiliRuiz <yamiliruiz@comunidad.unam.mx>
+| | | Date:   Sat Dec 5 00:26:48 2026 +0000
+| | | 
+| | |     feat(ui): interfaz Flet y visualizador del AST
+| | | 
+| | |  src/ui/app_flet.py       | 154 +++++++++++++++++++++++++++++++++++++++++
+| | |  src/ui/ast_visualizer.py |  72 +++++++++++++++++++
+| | |  2 files changed, 226 insertions(+)
+| | |   
+* | |   commit f3622444e3ef8c77012d606c575c327fe8e90897
+|\ \ \  Merge: 5502db3 5f7a3b2
+| |/ /  Author: Reyes Alc├íntara Angel Gabriel <117548304+Chinos1205@users.noreply.github.com>
+|/| |   Date:   Fri Dec 4 18:30:36 2026 -0600
+| | |   
+| | |       Merge pull request #4 from viictorianne/feat/tac-generator
+| | |       
+| | |       archivo inicial (tac_generator.py)
+| | | 
+| * | commit 5f7a3b2cf92d78afe4fbec4e6884b87475679a31
+| | | Author: Vargas Perez Patricia Victoria <pattyvperez1@gmail.com>
+| | | Date:   Fri Dec 4 18:20:24 2026 -0600
+| | | 
+| | |     test(fi): agrega bateria de pruebas validas e invalidas .fi
+| | | 
+| | |  tests/invalid/01_error_sintaxis.fi |  2 ++
+| | |  tests/invalid/02_error_lexico.fi   |  2 ++
+| | |  tests/valid/01_factorial.fi        |  9 +++++++++
+| | |  tests/valid/02_anidados_logica.fi  | 16 ++++++++++++++++
+| | |  4 files changed, 29 insertions(+)
+| | | 
+| * | commit 3d2c59f55b6429eccc4533370151ab8c6aba3f76
+| | | Author: Vargas Perez Patricia Victoria <pattyvperez1@gmail.com>
+| | | Date:   Fri Dec 4 17:59:42 2026 -0600
+| | | 
+| | |     feat(tac): implementa exportador de archivos .tac en src/backend
+| | | 
+| | |  src/backend/tac_exporter.py | 25 +++++++++++++++++++++++++
+| | |  1 file changed, 25 insertions(+)
+| | | 
+| * | commit cb656e43734da74a120bea04753156d953356801
+| | | Author: Vargas Perez Patricia Victoria <pattyvperez1@gmail.com>
+| | | Date:   Fri Dec 4 17:47:25 2026 -0600
+| | | 
+| | |     Implementaci├│n del exportador de codigo TAC a archivo .tac
+| | | 
+| | |  src/backend/tac_exporter.py | 0
+| | |  1 file changed, 0 insertions(+), 0 deletions(-)
+| | | 
+| * | commit 8e5f79b2f5a2ef3a01540fbdce67b87a38bb2142
+|/ /  Author: Angel Gabriel Reyes Alc├íntara <angelreyess1205@gmail.com>
+| |   Date:   Thu Dec 3 23:27:59 2026 -0600
+| |   
+| |       feat(tac): agrega archivo inicial tac_generator.py
+| |   
+| |    src/backend/tac_generator.py | 124 +++++++++++++++++++++++++++++++++++++
+| |    1 file changed, 124 insertions(+)
+| | 
+* | commit 5502db321e4d3ec3044cffa07c9d539cb31015ac
+|\| Merge: ff848e5 0f08a6d
+| | Author: lair <lrs5cz@gmail.com>
+| | Date:   Wed Dec 2 21:38:16 2026 -0600
+| | 
+| |     Merge pull request #1 from viictorianne/ast
+| |     
+| |     Implementaci├│n inicial de los nodos AST y el Lexer
+| | 
+| * commit 0f08a6d923de360e7cc6e9cd46f5970488f717a5
+| | Author: lrs5cz <lrs5cz@gmail.com>
+| | Date:   Wed Dec 2 21:35:25 2026 -0600
+| | 
+| |     Reordenamiento de los archivos
+| | 
+| |  ast_nodes.py => src/frontend/ast_nodes.py | 0
+| |  lexer.py => src/frontend/lexer.py         | 0
+| |  parser.py => src/frontend/parser.py       | 4 ++--
+| |  3 files changed, 2 insertions(+), 2 deletions(-)
+| | 
+| * commit 1a0e4799d94cb21ecacc7fe746090dde37af36ab
+| | Author: Nicolas Guerrero <niock04@gmail.com>
+| | Date:   Wed Dec 2 21:05:14 2026 -0600
+| | 
+| |     Agrega parser LALR(1) verificando que no haya conflictos y actualizar el Lexer
+| | 
+| |  lexer.py  |   2 +-
+| |  parser.py | 192 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+| |  2 files changed, 193 insertions(+), 1 deletion(-)
+| | 
+| * commit a665543d218b8ef29255fd71d76d1c14efe79c52
+| | Author: lrs5cz <lrs5cz@gmail.com>
+| | Date:   Wed Dec 2 20:07:18 2026 -0600
+| | 
+| |     Implementaci├│n inicial del lexer (tokenizador)
+| | 
+| |  lexer.py | 124 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+| |  1 file changed, 124 insertions(+)
+| | 
+| * commit 2da5eba6710b5614992836f88e24f628695a0f9c
+| | Author: lrs5cz <lrs5cz@gmail.com>
+| | Date:   Wed Dec 2 20:06:12 2026 -0600
+| | 
+| |     Implementaci├│n inicial de nodos AST
+| | 
+| |  ast_nodes.py | 94 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+| |  1 file changed, 94 insertions(+)
+| |   
+* |   commit ff848e5753e12296608d76985ed84ca8a4f3e02e
+|\ \  Merge: 34e077b 5693ec7
+| |/  Author: viictorianne <pattyvperez1@gmail.com>
+|/|   Date:   Wed Dec 2 21:05:19 2026 -0600
+| |   
+| |       Merge pull request #2 from viictorianne/estructura
+| |       
+| |       Estructura de directorios e implementaci├│n de .gitignore
+| |       
+| |       Para mejorar el entendimiento y divisi├│n del proyecto
+| | 
+| * commit 5693ec7ed54a992c49b9113b9510893040f64394
+|/  Author: lrs5cz <lrs5cz@gmail.com>
+|   Date:   Wed Dec 2 20:48:30 2026 -0600
+|   
+|       Estructura de directorios e implementaci├│n de .gitignore
+|   
+|    .gitignore                 | 9 +++++++++
+|    docs/.gitkeep              | 0
+|    output/ast_images/.gitkeep | 0
+|    output/tac/.gitkeep        | 0
+|    src/backend/.gitkeep       | 0
+|    src/frontend/.gitkeep      | 0
+|    src/ui/.gitkeep            | 0
+|    tests/invalid/.gitkeep     | 0
+|    tests/valid/.gitkeep       | 0
+|    9 files changed, 9 insertions(+)
+| 
+* commit 34e077b017a4ead65309b5aa0ad269fb05828c66
+| Author: lair <lrs5cz@gmail.com>
+| Date:   Sat Nov 28 08:23:11 2026 -0600
+| 
+|     A├▒adir integrantes y parejas del equipo
+| 
+|  equipo.txt | 10 ++++++++++
+|  1 file changed, 10 insertions(+)
+| 
+* commit eb1dc46899dd497af01557fb260a41020f3f6a88
+  Author: viictorianne <pattyvperez1@gmail.com>
+  Date:   Sat Nov 28 07:59:16 2026 -0600
+  
+      Initial commit
+  
+   README.md | 2 ++
+   1 file changed, 2 insertions(+)
